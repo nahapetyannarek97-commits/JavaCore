@@ -1,34 +1,32 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.CompanyNotFoundException;
+import homeworks.employee.exception.DuplicateEmployeeException;
+import homeworks.employee.exception.EmployeeNotFoundException;
+
 public class EmployeeStorage {
 
     private Employee[] employees = new Employee[10];
     private int size = 0;
 
-    public void add(Employee employee) {
+    public void add(Employee employee)
+            throws DuplicateEmployeeException {
 
-        if (employee == null) {
-            return;
-        }
+        for (int i = 0; i < size; i++) {
 
-        if (getById(employee.getEmployeeID()) != null) {
-            System.out.println("Employee already exists.");
-            return;
-        }
+            if (employees[i].getEmployeeID()
+                    .equals(employee.getEmployeeID())) {
 
-        if (size == employees.length) {
-            Employee[] newEmployees = new Employee[employees.length * 2];
-
-            for (int i = 0; i < size; i++) {
-                newEmployees[i] = employees[i];
+                throw new DuplicateEmployeeException(
+                        "Employee with ID "
+                                + employee.getEmployeeID()
+                                + " already exists."
+                );
             }
-
-            employees = newEmployees;
         }
 
-        employees[size++] = employee;
-
-        System.out.println("Employee successfully added!");
+        employees[size] = employee;
+        size++;
     }
 
     public void printAll() {
@@ -57,12 +55,11 @@ public class EmployeeStorage {
 
             System.out.println("Company: " +
                     employee.getCompany().getName());
-
             System.out.println("-------------------------");
         }
     }
 
-    public Employee getById(String id) {
+    public Employee getById(String id) throws EmployeeNotFoundException {
 
         for (int i = 0; i < size; i++) {
 
@@ -71,8 +68,11 @@ public class EmployeeStorage {
             }
         }
 
-        return null;
+        throw new EmployeeNotFoundException(
+                "Employee with ID " + id + " not found."
+        );
     }
+
 
     public void printByCompanyName(String name) {
 
@@ -125,6 +125,12 @@ public class EmployeeStorage {
         }
     }
 
+
+    public void addEmployee(Employee employee) throws CompanyNotFoundException, EmployeeNotFoundException {
+        EmployeeStorage companyStorage = null;
+        companyStorage.getById((String) employee.getCompany().getId());
+    }
+
 // Bonus 1
 
     public int countEmployeesByCompany(String id) {
@@ -143,7 +149,7 @@ public class EmployeeStorage {
         return count;
     }
 
-// Bonus 2
+    // Bonus 2
     public double calculateTotalSalaryByCompany(String id) {
 
         double total = 0;
@@ -159,5 +165,20 @@ public class EmployeeStorage {
 
         return total;
     }
+
+    public Employee[] getAllEmployees() {
+        return null;
+    }
+
+    public Employee getByStatus(String searchEmployeeStatus) {
+
+    }
+
+    public Employee getByDepartment(String searchEmployeeDepartment) {
+
+    }
 }
+
+
+
 

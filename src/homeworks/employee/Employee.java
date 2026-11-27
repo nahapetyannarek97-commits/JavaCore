@@ -1,5 +1,7 @@
 package homeworks.employee;
 
+import homeworks.employee.exception.InvalidSalaryException;
+
 import java.util.Objects;
 
 public class Employee {
@@ -10,20 +12,49 @@ public class Employee {
     private double salary;
     private Company company;
     private String position;
+    private EmployeeStatus status;
+    private Department department;
 
-    public Employee() {
+    public Employee(String name, String surname, String employeeId, double salary, Company company, String position, EmployeeStatus active) {
     }
 
     public Employee(String name, String surname,
                     String employeeID, double salary,
-                    Company company, String position) {
+                    Company company, String position, EmployeeStatus status, Department department) throws InvalidSalaryException {
 
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
         this.salary = salary;
+        setSalary(salary);
         this.company = company;
         this.position = position;
+        this.status = status;
+        this.department = department;
+    }
+    public Employee(String name){
+        this.name = name;
+        this.status = EmployeeStatus.ACTIVE;
+    }
+    public Employee(String name, EmployeeStatus status){
+        this.name = name;
+        this.status = (status != null) ? status : EmployeeStatus.ACTIVE;
+    }
+
+    public Department getDepartment(){
+        return department;
+    }
+
+    public void setDepartment(Department department){
+        this.department = department;
+    }
+
+    public EmployeeStatus getStatus(){
+        return status;
+    }
+
+    public void setStatus(EmployeeStatusEnum status){
+        this.status = status;
     }
 
     public String getName() {
@@ -54,8 +85,11 @@ public class Employee {
         return salary;
     }
 
-    public void setSalary(double salary) {
-        this.salary = salary;
+    public void setSalary(double salary) throws InvalidSalaryException {
+        if (salary <= 0){
+            throw new InvalidSalaryException("Salary must be greater tan 0!!!");
+        }
+        this.salary =salary;
     }
 
     public Company getCompany() {
@@ -83,6 +117,8 @@ public class Employee {
                 ", salary=" + salary +
                 ", company=" + company.getName() +
                 ", position='" + position + '\'' +
+                ", status='" + status + '\'' +
+                ", department='" + department + '\'' +
                 '}';
     }
 
@@ -99,6 +135,10 @@ public class Employee {
     @Override
     public int hashCode() {
         return Objects.hash(employeeID);
+    }
+
+    public boolean getId() {
+
     }
 }
 

@@ -12,12 +12,15 @@ public class Company {
     public Company() {
     }
 
-    public Company(String companyId, String name,
-                   String industry, String country) {
+    public Company(String companyId, String name, String industry, String country) {
         this.companyId = companyId;
         this.name = name;
         this.industry = industry;
         this.country = country;
+    }
+
+    public Company() {
+
     }
 
     public String getCompanyId() {
@@ -75,6 +78,11 @@ public class Company {
     @Override
     public int hashCode() {
         return Objects.hash(companyId);
+    }
+
+    public Object getId() {
+        Object o = null;
+        return o;
     }
 }
 
