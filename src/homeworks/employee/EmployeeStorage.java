@@ -171,12 +171,13 @@ public class EmployeeStorage {
     }
 
     public Employee getByStatus(String searchEmployeeStatus) {
-
+        return null;
     }
 
     public Employee getByDepartment(String searchEmployeeDepartment) {
-
+        return null;
     }
+
 }
 
 
