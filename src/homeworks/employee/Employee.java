@@ -53,7 +53,7 @@ public class Employee {
         return status;
     }
 
-    public void setStatus(EmployeeStatusEnum status){
+    public void setStatus(EmployeeStatus status){
         this.status = status;
     }
 
@@ -137,7 +137,11 @@ public class Employee {
         return Objects.hash(employeeID);
     }
 
-    public boolean getId() {
+    public String getId() {
+        return employeeID;
+    }
+
+    public void setStatus(EmployeeStatusEnum status) {
 
     }
 }

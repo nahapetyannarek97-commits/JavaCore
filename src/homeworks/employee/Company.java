@@ -19,10 +19,6 @@ public class Company {
         this.country = country;
     }
 
-    public Company() {
-
-    }
-
     public String getCompanyId() {
         return companyId;
     }

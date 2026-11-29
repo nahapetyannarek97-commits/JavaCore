@@ -13,9 +13,10 @@ public class CompanyStorage {
             return;
         }
 
-        if (getById(company.getCompanyId()) != null) {
-            System.out.println("Company already exists.");
-            return;
+        for (int i = 0; i < size; i++) {
+            if(companies[i].getCompanyId().equals(company.getCompanyId())){
+                System.out.println("Company already exists!");
+            }
         }
 
         if (size == companies.length) {
