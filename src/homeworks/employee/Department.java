@@ -1,12 +1,17 @@
 package homeworks.employee;
 
 public class Department {
-    public static Department valueOf(String departmentName) {
+    private static Department[] Department1;
 
-        return null;
+    public static String valueOf(String departmentName) {
+        return departmentName;
     }
 
     public static Department[] values() {
-        return null;
+        return Department1;
+    }
+
+    public Object name() {
+        return name();
     }
 }

@@ -8,6 +8,8 @@ public class Company {
     private String name;
     private String industry;
     private String country;
+    private EmployeeStatusEnum status;
+    private String salary;
 
     public Company() {
     }
@@ -77,8 +79,23 @@ public class Company {
     }
 
     public Object getId() {
-        Object o = null;
-        return o;
+        return companyId;
+    }
+
+    public void setStatus(EmployeeStatusEnum status) {
+        this.status = status;
+    }
+
+    public EmployeeStatusEnum getStatus() {
+        return status;
+    }
+
+    public String getSalary() {
+        return salary;
+    }
+
+    public void setSalary(String salary) {
+        this.salary = salary;
     }
 }
 

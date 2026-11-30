@@ -15,7 +15,7 @@ public class Employee {
     private EmployeeStatus status;
     private Department department;
 
-    public Employee(String name, String surname, String employeeId, double salary, Company company, String position, EmployeeStatus active) {
+    public Employee() {
     }
 
     public Employee(String name, String surname,
@@ -32,28 +32,30 @@ public class Employee {
         this.status = status;
         this.department = department;
     }
-    public Employee(String name){
+
+    public Employee(String name) {
         this.name = name;
         this.status = EmployeeStatus.ACTIVE;
     }
-    public Employee(String name, EmployeeStatus status){
+
+    public Employee(String name, EmployeeStatus status) {
         this.name = name;
         this.status = (status != null) ? status : EmployeeStatus.ACTIVE;
     }
 
-    public Department getDepartment(){
+    public Department getDepartment() {
         return department;
     }
 
-    public void setDepartment(Department department){
+    public void setDepartment(Department department) {
         this.department = department;
     }
 
-    public EmployeeStatus getStatus(){
+    public EmployeeStatus getStatus() {
         return status;
     }
 
-    public void setStatus(EmployeeStatus status){
+    public void setStatus(EmployeeStatus status) {
         this.status = status;
     }
 
@@ -86,10 +88,10 @@ public class Employee {
     }
 
     public void setSalary(double salary) throws InvalidSalaryException {
-        if (salary <= 0){
+        if (salary <= 0) {
             throw new InvalidSalaryException("Salary must be greater tan 0!!!");
         }
-        this.salary =salary;
+        this.salary = salary;
     }
 
     public Company getCompany() {
@@ -142,7 +144,7 @@ public class Employee {
     }
 
     public void setStatus(EmployeeStatusEnum status) {
-
+        return;
     }
 }
 

@@ -3,26 +3,29 @@ package homeworks.employee;
 import homeworks.employee.exception.CompanyNotFoundException;
 import homeworks.employee.exception.DuplicateEmployeeException;
 import homeworks.employee.exception.EmployeeNotFoundException;
+import java.util.Arrays;
 
 public class EmployeeStorage {
 
     private Employee[] employees = new Employee[10];
     private int size = 0;
 
-    public void add(Employee employee)
-            throws DuplicateEmployeeException {
+
+    //add method
+    public void add(Employee employee) throws DuplicateEmployeeException {
+
+        if(employee == null){
+            throw new IllegalArgumentException("Employee can not be null!");
+        }
 
         for (int i = 0; i < size; i++) {
 
-            if (employees[i].getEmployeeID()
-                    .equals(employee.getEmployeeID())) {
-
-                throw new DuplicateEmployeeException(
-                        "Employee with ID "
-                                + employee.getEmployeeID()
-                                + " already exists."
-                );
+            if (employees[i].getEmployeeID().equals(employee.getEmployeeID())) {
+                throw new DuplicateEmployeeException("Employee with ID " + employee.getEmployeeID() + " already exists.");
             }
+        }
+        if (size == employees.length){
+            employees = Arrays.copyOf(employees, employees.length * 2);
         }
 
         employees[size] = employee;
@@ -133,20 +136,18 @@ public class EmployeeStorage {
 
 // Bonus 1
 
-    public int countEmployeesByCompany(String id) {
+    public String countEmployeesByCompany(String id) {
 
         int count = 0;
 
         for (int i = 0; i < size; i++) {
 
-            if (employees[i].getCompany()
-                    .getCompanyId().equals(id)) {
-
+            if (employees[i] != null && employees[i].getCompany() != null && id.equals(employees[i].getCompany().getCompanyId())) {
                 count++;
             }
         }
 
-        return count;
+        return String.valueOf(count);
     }
 
     // Bonus 2
@@ -167,15 +168,30 @@ public class EmployeeStorage {
     }
 
     public Employee[] getAllEmployees() {
-        return null;
+        return Arrays.copyOf(employees, size);
     }
 
-    public Employee getByStatus(String searchEmployeeStatus) {
-        return null;
+    public Employee[] getByStatus(String searchEmployeeStatus) {
+
+       Employee[] result = new Employee[size];
+       int count = 0;
+        for (int i = 0; i < size; i++) {
+            if(employees[i].getStatus().name().equals(searchEmployeeStatus)){
+                result[count++] = employees[i];
+            }
+        }
+        return Arrays.copyOf(result, count);
     }
 
-    public Employee getByDepartment(String searchEmployeeDepartment) {
-        return null;
+    public Employee[] getByDepartment(String Department) {
+        Employee[] result = new Employee[size];
+        int count = 0;
+        for (int i = 0; i < size; i++) {
+            if(employees[i].getDepartment().name().equals(Department)){
+                result[count++] = employees[i];
+            }
+        }
+        return Arrays.copyOf(result, count);
     }
 
 }
