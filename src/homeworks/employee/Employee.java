@@ -12,15 +12,15 @@ public class Employee {
     private double salary;
     private Company company;
     private String position;
-    private EmployeeStatus status;
-    private Department department;
+    private EmployeeStatusEnum status;
+    private DepartmentEnum department;
 
     public Employee() {
     }
 
     public Employee(String name, String surname,
                     String employeeID, double salary,
-                    Company company, String position, EmployeeStatus status, Department department) throws InvalidSalaryException {
+                    Company company, String position, EmployeeStatusEnum status, DepartmentEnum department) throws InvalidSalaryException {
 
         this.name = name;
         this.surname = surname;
@@ -29,33 +29,33 @@ public class Employee {
         setSalary(salary);
         this.company = company;
         this.position = position;
-        this.status = status;
+        this.status = EmployeeStatusEnum.ACTIVE;
         this.department = department;
     }
 
     public Employee(String name) {
         this.name = name;
-        this.status = EmployeeStatus.ACTIVE;
+        this.status = EmployeeStatusEnum.ACTIVE;
     }
 
-    public Employee(String name, EmployeeStatus status) {
+    public Employee(String name, EmployeeStatusEnum status) {
         this.name = name;
-        this.status = (status != null) ? status : EmployeeStatus.ACTIVE;
+        this.status = (status != null) ? status : EmployeeStatusEnum.ACTIVE;
     }
 
-    public Department getDepartment() {
+    public DepartmentEnum getDepartment() {
         return department;
     }
 
-    public void setDepartment(Department department) {
+    public void setDepartment(DepartmentEnum department) {
         this.department = department;
     }
 
-    public EmployeeStatus getStatus() {
+    public EmployeeStatusEnum getStatus() {
         return status;
     }
 
-    public void setStatus(EmployeeStatus status) {
+    public void setStatus(EmployeeStatusEnum status) {
         this.status = status;
     }
 
@@ -143,8 +143,5 @@ public class Employee {
         return employeeID;
     }
 
-    public void setStatus(EmployeeStatusEnum status) {
-        return;
-    }
 }
 

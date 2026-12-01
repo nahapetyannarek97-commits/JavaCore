@@ -4,6 +4,7 @@ import homeworks.employee.exception.CompanyNotFoundException;
 import homeworks.employee.exception.DuplicateEmployeeException;
 import homeworks.employee.exception.EmployeeNotFoundException;
 import java.util.Arrays;
+import java.util.Objects;
 
 public class EmployeeStorage {
 
@@ -20,7 +21,7 @@ public class EmployeeStorage {
 
         for (int i = 0; i < size; i++) {
 
-            if (employees[i].getEmployeeID().equals(employee.getEmployeeID())) {
+            if (employees[i] != null && Objects.equals(employees[i].getEmployeeID(), employee.getEmployeeID())) {
                 throw new DuplicateEmployeeException("Employee with ID " + employee.getEmployeeID() + " already exists.");
             }
         }
