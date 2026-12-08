@@ -1,6 +1,7 @@
 package homeworks.employee;
 
 import homeworks.employee.exception.CompanyNotFoundException;
+import homeworks.employee.exception.DuplicateCompanyException;
 
 public class CompanyStorage {
 
@@ -10,12 +11,12 @@ public class CompanyStorage {
     public void add(Company company) throws CompanyNotFoundException {
 
         if (company == null) {
-            return;
+            throw new IllegalArgumentException("Company can not be null!");
         }
 
         for (int i = 0; i < size; i++) {
-            if (companies[i].getCompanyId().equals(company.getCompanyId())) {
-                System.out.println("Company already exists!");
+            if (companies[i] != null && companies[i].getCompanyId().equals(company.getCompanyId())){
+                throw new DuplicateCompanyException("Company with ID " + company.getCompanyId() + " already exists!");
             }
         }
 

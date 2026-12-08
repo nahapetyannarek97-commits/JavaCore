@@ -16,7 +16,12 @@ public class FileAnalyzer {
             return 0;
         }
 
-        text = text.replace(".", "").replace(",", "").replace("!", "").replace("?", "");
+        text = text.replace(".", "")
+                .replace(",", "")
+                .replace("!", "")
+                .replace("?", "")
+                .replace(";", "")
+                .replace(":", "");
 
         String[] words = text.split("\\s+");
         return words.length;
